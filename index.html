@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capsule Course – Chapter Strength</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Capsule Course</h1><p>Rate your strength in every chapter</p></header>
+<main>
+  <section id="intro" class="card">
+    <h2>Student details</h2>
+    <div class="row">
+      <label class="f">Name<input type="text" id="name" placeholder="Full name"></label>
+      <label class="f">Batch<input type="text" id="batch" placeholder="Your batch"></label>
+      <label class="f">Campus<input type="text" id="campus" placeholder="Your campus"></label>
+      <label class="f">College ID (Roll No.)<input type="text" id="roll" placeholder="Roll number"></label>
+    </div>
+    <p id="introMsg" class="err"></p>
+    <div class="btns"><button id="reset" class="ghost">Reset</button><button id="start" class="primary">Start</button></div>
+  </section>
+  <section id="rate" hidden>
+    <p class="hello" id="hello"></p>
+    <div class="tabs" id="tabs"></div>
+    <div class="card">
+      <button id="keepDefault" class="keep">Keep the default suggested for rest of the chapters</button>
+      <p class="legend" id="legendTxt"></p><div id="list"></div>
+    </div>
+  </section>
+  <section id="thanks" hidden>
+    <div class="card"><h2>Thank you for your submission!</h2><p id="thanksSub" class="legend"></p></div>
+    <div class="card"><h2>Overall</h2><div id="sumOverall" class="overall"></div></div>
+    <div id="sumChapters"></div>
+  </section>
+</main>
+<div class="modal" id="modal" hidden><div class="dlg">
+  <h2>Submit your responses?</h2>
+  <p>You can still go back and change any chapter.</p>
+  <p id="dlgMsg" class="err"></p>
+  <div class="btns"><button id="editBtn" class="ghost">Edit Responses</button><button id="nowBtn" class="primary">Submit Now</button></div>
+</div></div>
+<div class="bar" id="bar" hidden><div><div id="progress"></div><div id="msg"></div></div><button id="submit">Submit</button></div>
+<div class="modal" id="reloadModal" hidden><div class="dlg">
+  <h2>Reload page?</h2>
+  <p>You want to reload the page, the current progress will be lost.</p>
+  <div class="btns"><button id="reloadCancel" class="ghost">Cancel</button><button id="reloadGo" class="primary">Reload anyway</button></div>
+</div></div>
+<script src="config.js"></script><script src="chapters.js"></script><script src="app.js"></script>
+</body></html>
