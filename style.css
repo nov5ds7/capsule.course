@@ -45,3 +45,8 @@ h2{margin:0 0 12px;font-size:1.15rem}
 .sumrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .sumrow:last-child{border:0}
 .card h3{margin:0 0 6px;font-size:1.05rem}
+
+.wait{display:flex;align-items:center;gap:10px;color:var(--acc);font-weight:600}
+.spin{flex:none;width:20px;height:20px;border:3px solid #d6dafc;border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.btns button:disabled{opacity:.6;cursor:wait}

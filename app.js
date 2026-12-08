@@ -76,12 +76,12 @@ async function submitNow(){
   const entries=Object.entries(answers).map(([k,x])=>{const [subject,chapter]=k.split("|");return{subject,chapter,strength:OPTIONS[x]}});
   const url=(window.CAPSULE_CONFIG||{}).SHEET_URL,chapterOrder=Object.entries(CHAPTERS).flatMap(([subject,l])=>l.map(chapter=>({subject,chapter}))),payload={name,batch,campus,rollNo,entries,chapterOrder};
   if(!url){m.textContent="Sheet URL not set yet (config.js). Preview only.";console.log(payload);return}
-  $("#nowBtn").disabled=true;$("#editBtn").disabled=true;m.className="";m.textContent="Submitting…";
+  $("#nowBtn").disabled=true;$("#editBtn").disabled=true;$("#nowBtn").textContent="Submitting…";m.className="wait";m.innerHTML='<span class="spin"></span>Submitting your responses, please wait. Do not close or reload this page.';
   try{
     await fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)});
     showSummary(name);
   }catch(e){m.className="err";m.textContent="Failed. Check connection and retry."}
-  $("#nowBtn").disabled=false;$("#editBtn").disabled=false;
+  $("#nowBtn").disabled=false;$("#editBtn").disabled=false;$("#nowBtn").textContent="Submit Now";
 }
 // Warn before losing progress (until the final submission is done)
 const inProgress=()=>!$("#rate").hidden&&$("#thanks").hidden;
